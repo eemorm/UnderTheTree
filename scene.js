@@ -6,7 +6,7 @@ const TreeScene = (() => {
   const palette = [0xf2ead6, 0xb82d36, 0x1d354c, 0xc63839, 0x17695c, 0xd2a253, 0x781929, 0xc92c35, 0xcf303b, 0xc19652];
   const tissue = {15:[0xab1626,0xe63b3c],37:[0xf9f7ef,0xe0dcd4],38:[0xc43324,0x99161d],
     39:[0x394d32,0x92342d],46:[0xdac68b,0x724873],51:[0x146247,0xe5e0cf],52:[0xb02329],53:[0xfff8ec,0xd6cfba]};
-  const notes = new Set([4, 5, 25, 29, 41, 43, 50]);
+  const notes = new Set([4, 5, 25, 29, 43, 50, 56]);
   const rgb = (hex, shade = 1) => [hex >> 16, hex >> 8 & 255, hex & 255].map(v => min(1, v * shade / 255));
   const sub = (a,b) => a.map((x,i) => x-b[i]);
   const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];

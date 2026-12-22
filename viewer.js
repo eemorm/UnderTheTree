@@ -4,9 +4,11 @@
   const {sin,cos,PI,min,max,abs,hypot,exp} = Math;
   const el = id => document.getElementById(id);
   const stage = el('stage'), canvas = el('world'), pins = el('pins'), list = el('list');
-  const {giftIds,stackIds,photoIds,parcels} = sceneData;
+  const {giftIds,stackIds,photoIds,parcels,giftTags} = sceneData;
   const gifts = new Map(parcels.filter(o=>giftIds.includes(o.id)).map(o=>[o.id,o]));
   const giftNumbers = new Map(giftIds.map((id,index)=>[id,index+1]));
+  const giftsByPhoto = new Map(photoIds.map(id=>[id,[]]));
+  for (const gift of gifts.values()) giftsByPhoto.get(gift.f).push(gift);
   const photoURL = id => `assets/photos/IMG_79${id}.jpg`;
   const clamp = (value,low,high) => min(high,max(low,value));
   const home = {az:-.07,el:.54,span:790,target:[-53,220,52]};
@@ -140,20 +142,24 @@
 
   function sizePhoto() {
     const image = el('ref');
-    if (photo && image.naturalWidth) {
+    const ready = image.complete && image.naturalWidth > 0;
+    el('spots').hidden = !photo || !ready;
+    if (photo && ready) {
       el('pic').style.width = `${min(width,height*image.naturalWidth/image.naturalHeight)}px`;
     }
   }
 
-  function pinFor(record) {
-    const pin = document.createElement('button');
+  function photoPin(record,interactive) {
+    const pin = document.createElement(interactive?'button':'span');
     const number = giftNumbers.get(record.id);
-    pin.className = `pin${record.id===selected?' sel':''}`;
+    pin.className = `pin${interactive&&record.id===selected?' sel':''}`;
     pin.textContent = number;
     pin.style.left = record.u+'%';
     pin.style.top = record.v+'%';
-    pin.setAttribute('aria-label',`Select gift ${number}`);
-    pin.onclick = () => choose(record.id);
+    if (interactive) {
+      pin.setAttribute('aria-label',`Select gift ${number}`);
+      pin.onclick = () => choose(record.id);
+    }
     return pin;
   }
 
@@ -163,17 +169,18 @@
     canvas.tabIndex = photo ? -1 : 0;
     el('view').textContent = photo?'3D view':'Photo';
     el('view').setAttribute('aria-pressed',photo);
-    if (!photo) { schedule(); return; }
+    if (!photo) { refreshPins = true; schedule(); return; }
+    pins.hidden = true;
     const record = gifts.get(selected), image = el('ref');
     const source = photoURL(record.f);
     if (image.getAttribute('src')!==source) image.src=source;
     sizePhoto();
-    const candidates = [record,...[...gifts.values()].filter(g=>g.id!==selected&&g.f===record.f)];
+    const candidates = [record,...giftsByPhoto.get(record.f).filter(g=>g.id!==selected)];
     const shown = [];
     el('spots').replaceChildren();
     for (const gift of candidates) {
       if (shown.some(g=>hypot(g.u-gift.u,g.v-gift.v)<6)) continue;
-      el('spots').append(pinFor(gift));
+      el('spots').append(photoPin(gift,true));
       shown.push(gift);
     }
   }
@@ -213,8 +220,25 @@
     goal = {...goal,...fit};
   }
 
+  function showGiftTag(id) {
+    const tag = giftTags[id];
+    el('gift-tag-card').hidden = !tag;
+    if (!tag) return;
+    el('gift-tag-title').textContent = `Gift #${giftNumbers.get(id)}`;
+    el('gift-tag-from-heading').textContent = tag.closing ?? 'From';
+    for (const field of ['to','from']) {
+      el(`gift-tag-${field}-row`).hidden = !tag[field];
+      el(`gift-tag-${field}`).textContent = tag[field] ?? '';
+    }
+    const message = el('gift-tag-message');
+    message.hidden = !tag.message;
+    message.textContent = tag.message ?? '';
+  }
+
   function choose(id) {
-    if (!gifts.has(id) || selected===id) return;
+    if (!gifts.has(id)) return;
+    showGiftTag(id);
+    if (selected===id) return;
     selected = id;
     if (mode==='stack' && !stackIds.includes(id)) { mode = 'room'; following = true; }
     if (following || mode==='solo') fitSelected(mode==='solo');
@@ -273,6 +297,7 @@
   el('findtwo').onclick = () => {
     mode='stack'; photo=true; following=false;
     selected=8;
+    showGiftTag(selected);
     preset(-1.39,.32,100,[-27,11,100]);
     update();
   };
@@ -381,22 +406,17 @@
   stage.addEventListener('lostpointercapture',pointerEnd);
   stage.addEventListener('contextmenu',e=>{ if (e.target===canvas) e.preventDefault(); });
 
-  const menu = el('shots'), dialog = el('audit');
+  const menu = el('shots'), dialog = el('audit'), galleryImage = el('snap'), galleryPins = el('shot-spots');
   for (const id of photoIds) menu.add(new Option('IMG_79'+id,id));
+  function updateGalleryPins() {
+    galleryPins.hidden = !galleryImage.complete || !galleryImage.naturalWidth;
+  }
+  galleryImage.addEventListener('load',updateGalleryPins);
   function openShot(id) {
     menu.value = id;
-    el('snap').src = photoURL(id);
-    const sheet = el('sheet');
-    for (const pin of sheet.querySelectorAll('.pin')) pin.remove();
-    for (const record of gifts.values()) {
-      if (record.f!==id) continue;
-      const marker = document.createElement('span');
-      marker.className = 'pin';
-      marker.textContent = giftNumbers.get(record.id);
-      marker.style.left = record.u+'%';
-      marker.style.top = record.v+'%';
-      sheet.append(marker);
-    }
+    galleryImage.src = photoURL(id);
+    galleryPins.replaceChildren(...giftsByPhoto.get(id).map(gift=>photoPin(gift,false)));
+    updateGalleryPins();
   }
   menu.onchange = () => openShot(Number(menu.value));
   el('gallery').onclick = () => { openShot(gifts.get(selected).f); dialog.showModal(); };

@@ -34,8 +34,18 @@
       <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
     </div>
     <section id="photo" aria-label="Gift reference photo" hidden>
-      <div id="pic"><img id="ref" alt="Gift arrangement reference"><div id="spots"></div></div>
+      <div id="pic"><img id="ref" alt="Gift arrangement reference"><div id="spots" class="photo-markers" hidden></div></div>
     </section>
+    <div id="gift-tag" role="status" aria-atomic="true">
+      <div id="gift-tag-card" hidden>
+        <p id="gift-tag-title" class="gift-tag-title"></p>
+        <dl class="gift-tag-details">
+          <div id="gift-tag-to-row"><dt>To</dt><dd id="gift-tag-to"></dd></div>
+          <div id="gift-tag-from-row"><dt id="gift-tag-from-heading">From</dt><dd id="gift-tag-from"></dd></div>
+        </dl>
+        <p id="gift-tag-message" class="gift-tag-message"></p>
+      </div>
+    </div>
   </main>
   <footer>
     <div class="controls" aria-label="Gift controls">
@@ -51,7 +61,7 @@
   </footer>
   <dialog id="audit" aria-labelledby="gallery-title">
     <div class="gallery-head"><h2 id="gallery-title">Photo gallery</h2><button id="closeaudit">Done</button></div>
-    <div id="sheet"><img id="snap" alt="Christmas tree reference"></div>
+    <div id="sheet"><img id="snap" alt="Christmas tree reference"><div id="shot-spots" class="photo-markers" hidden></div></div>
     <div class="controls gallery-nav">
       <button id="earlier" aria-label="Previous photo">‹</button>
       <select id="shots" aria-label="Select a reference photo"></select>
