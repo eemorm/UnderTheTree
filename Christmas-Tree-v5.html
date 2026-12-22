@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Under the tree</title>
+  <link rel="stylesheet" href="tree.css">
+  <script defer src="gifts.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Under the tree</h1>
+    <nav aria-label="Scene views">
+      <div class="controls">
+        <button id="home">Front</button><button id="back">Rear</button><button id="topview">Above</button>
+      </div>
+      <div class="controls">
+        <button id="tree" aria-pressed="true">Hide tree</button><button id="spread" aria-pressed="false">Spread out</button><button id="labels" aria-pressed="true">Numbers</button>
+      </div>
+      <div class="controls">
+        <button id="gallery">Photos</button><button id="findtwo" aria-pressed="false">Five-gift stack</button>
+      </div>
+    </nav>
+  </header>
+  <main id="stage" aria-label="Interactive Christmas tree">
+    <img id="preview" src="assets/preview.png" alt="Preview of the Christmas tree and its gifts">
+    <canvas id="world" tabindex="0" aria-label="3D scene. Arrow keys orbit. Shift plus arrow keys pan. Plus and minus zoom." hidden></canvas>
+    <div id="hint">The 3D view requires JavaScript and WebGL. Gift photos are available when JavaScript is enabled.</div>
+    <div id="pins" aria-label="Visible gifts"></div>
+    <div id="zoom" class="controls" aria-label="Camera controls">
+      <button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button>
+      <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+    </div>
+    <section id="photo" aria-label="Gift reference photo" hidden>
+      <div id="pic"><img id="ref" alt="Gift arrangement reference"><div id="spots"></div></div>
+    </section>
+  </main>
+  <footer>
+    <div class="controls" aria-label="Gift controls">
+      <button id="prev" aria-label="Previous gift">‹</button>
+      <select id="list" aria-label="Select a gift"></select>
+      <button id="next" aria-label="Next gift">›</button>
+      <button id="view" aria-pressed="false">Photo</button>
+      <button id="focus">Zoom to</button>
+      <button id="solo" aria-pressed="false">Isolate</button>
+    </div>
+    <div id="desc" aria-live="polite"></div>
+    <small>52 gifts · Drag to orbit · Scroll or pinch to zoom · Right-drag or use two fingers to pan · With the scene focused, use arrows to orbit or Shift + arrows to pan</small>
+  </footer>
+  <dialog id="audit" aria-labelledby="gallery-title">
+    <div class="gallery-head"><h2 id="gallery-title">Photo gallery</h2><button id="closeaudit">Done</button></div>
+    <div id="sheet"><img id="snap" alt="Christmas tree reference"></div>
+    <div class="controls gallery-nav">
+      <button id="earlier" aria-label="Previous photo">‹</button>
+      <select id="shots" aria-label="Select a reference photo"></select>
+      <button id="later" aria-label="Next photo">›</button>
+    </div>
+  </dialog>
+</body>
+</html>
