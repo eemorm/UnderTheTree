@@ -4,7 +4,7 @@ const TreeScene = (() => {
   const { sin, cos, PI, min, max, abs, hypot } = Math;
   const turn = 2 * PI;
   const palette = [0xf2ead6, 0xb82d36, 0x1d354c, 0xc63839, 0x17695c, 0xd2a253, 0x781929, 0xc92c35, 0xcf303b, 0xc19652];
-  const tissue = {15:[0xab1626,0xe63b3c],37:[0xf9f7ef,0xe0dcd4],38:[0xc43324,0x99161d],
+  const tissue = {60:[0xfff4df,0xe4d6ba],15:[0xab1626,0xe63b3c],37:[0xf9f7ef,0xe0dcd4],38:[0xc43324,0x99161d],
     39:[0x394d32,0x92342d],46:[0xdac68b,0x724873],51:[0x146247,0xe5e0cf],52:[0xb02329],53:[0xfff8ec,0xd6cfba]};
   const notes = new Set([4, 5, 25, 29, 43, 50, 56]);
   const rgb = (hex, shade = 1) => [hex >> 16, hex >> 8 & 255, hex & 255].map(v => min(1, v * shade / 255));
@@ -92,7 +92,7 @@ const TreeScene = (() => {
     const mesh = new MeshData();
     const {id,w,h,d,a,c} = o;
     const bag = tissue[id], soft = id === 3 || id === 4, bed = id === 1 || id === 2;
-    const lean = id>=30 && id<=35 ? .12 : 0;
+    const lean = o.lean ?? (id>=30 && id<=35 ? .12 : 0);
     const pickId = bed ? 0 : id;
     const style = id === 55 ? 10 : c<=9 ? c : -1;
     const paperColor = style<0 ? rgb(c) : [1,1,1];

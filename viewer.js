@@ -8,7 +8,7 @@
   const gifts = new Map(parcels.filter(o=>giftIds.includes(o.id)).map(o=>[o.id,o]));
   const giftNumbers = new Map(giftIds.map((id,index)=>[id,index+1]));
   const giftsByPhoto = new Map(photoIds.map(id=>[id,[]]));
-  for (const gift of gifts.values()) giftsByPhoto.get(gift.f).push(gift);
+  for (const gift of gifts.values()) giftsByPhoto.get(gift.f)?.push(gift);
   const photoURL = id => `assets/photos/IMG_79${id}.jpg`;
   const clamp = (value,low,high) => min(high,max(low,value));
   const home = {az:-.07,el:.54,span:790,target:[-53,220,52]};
@@ -164,6 +164,9 @@
   }
 
   function updatePhoto() {
+    const hasPhoto = gifts.get(selected).f != null;
+    el('view').disabled = !hasPhoto;
+    if (!hasPhoto) photo = false;
     el('photo').hidden = !photo;
     el('zoom').hidden = photo || !renderer;
     canvas.tabIndex = photo ? -1 : 0;
@@ -210,7 +213,7 @@
 
   function frameGift(id,solo = false) {
     const g = gifts.get(id);
-    const height = g.h+([15,37,38,39,46,51,52,53].includes(id)?14:0);
+    const height = g.h+([15,37,38,39,46,51,52,53,60].includes(id)?14:0);
     return {span:max(g.w,g.d,height)*1.95,
       target:[solo?0:g.x,(solo?0:g.y)+height*.53,solo?0:g.z]};
   }
@@ -419,7 +422,7 @@
     updateGalleryPins();
   }
   menu.onchange = () => openShot(Number(menu.value));
-  el('gallery').onclick = () => { openShot(gifts.get(selected).f); dialog.showModal(); };
+  el('gallery').onclick = () => { openShot(gifts.get(selected).f ?? photoIds[0]); dialog.showModal(); };
   el('closeaudit').onclick = () => dialog.close();
   for (const [id,step] of [['earlier',-1],['later',1]]) el(id).onclick = () =>
     openShot(photoIds[(photoIds.indexOf(Number(menu.value))+step+photoIds.length)%photoIds.length]);

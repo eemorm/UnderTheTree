@@ -56,13 +56,17 @@ const sceneData = {
     {"id": 54, "x": -27, "z": 101, "y": 0, "w": 43, "h": 3, "d": 54, "a": -0.15707963267948966, "c": 1, "u": 62, "v": 78, "n": "Bottom red script parcel", "f": 67, "group": "Green bag · layer 1 of 5"},
     {"id": 55, "x": -28, "z": 100, "y": 9, "w": 34, "h": 2, "d": 35, "a": -0.13962634015954636, "c": 8, "u": 34, "v": 47, "n": "Red packet with white loops", "f": 67, "group": "Green bag · layer 4 of 5"},
     {"id": 56, "c": 0, "w": 53, "h": 18, "d": 55, "n": "Upper left village parcel", "u": 45, "v": 67, "f": 65, "x": 139, "z": -111, "y": 27, "group": "Window right", "a": 0.017453292519943295},
+    {"id": 57, "c": 3, "w": 78, "h": 78, "d": 3, "n": "Santa-print record sleeve", "x": -32, "z": 298, "y": 0, "group": "Front stack · back record", "a": -0.035, "lean": 0.49},
+    {"id": 58, "c": 2, "w": 78, "h": 78, "d": 3, "n": "Navy wrapped record sleeve", "x": -16, "z": 303, "y": 0, "group": "Front stack · middle record", "a": -0.035, "lean": 0.49},
+    {"id": 59, "c": 2, "w": 78, "h": 78, "d": 3, "n": "Navy wrapped record sleeve", "x": 0, "z": 308, "y": 0, "group": "Front stack · front record", "a": -0.035, "lean": 0.49},
+    {"id": 60, "c": 9, "w": 23, "h": 114, "d": 32, "n": "Gold gift bag with ivory tissue", "x": -103, "z": 96, "y": 0, "group": "Behind green bag", "a": -0.035},
   ],
   giftIds: [
     3, 4, 5, 6, 7,
     54, 8, 9, 55, 10,
     11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
     22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35,
-    37, 38, 39, 40, 41, 56, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53
+    37, 38, 39, 40, 41, 56, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 57, 58, 59, 60
   ],
   stackIds: [54, 8, 9, 55, 10],
   // Gift tag text is keyed by the permanent parcel ID.
@@ -119,6 +123,10 @@ const sceneData = {
     51: {to: 'Avery', closing: 'Love,', from: 'Mom'},
     52: {to: 'Avery', closing: 'Love,', from: 'Ellie Mae'},
     53: {to: 'Josh', closing: 'Love,', from: 'Everett + Avery'},
+    57: {to: 'unknown'},
+    58: {to: 'unknown'},
+    59: {to: 'unknown'},
+    60: {to: 'unknown'},
   },
   photoIds: [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 57, 58, 59, 60, 61, 62, 64, 65, 66, 67]
 };
